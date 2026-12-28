@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#111111">
+  <meta name="description" content="Book your next haircut with Nichols Cuts. Quality cuts, personal service, and easy appointment requests.">
+  <title>Nichols Cuts | Book Your Cut</title>
+  <style>
+    :root{--ink:#111;--paper:#f5f4f0;--muted:#777;--line:#deddd8;--white:#fff}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:var(--paper);color:var(--ink);font-family:Arial,Helvetica,sans-serif}
+    a{color:inherit;text-decoration:none}
+    button,input,select,textarea{font:inherit}
+    .topbar{height:74px;padding:0 7vw;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);background:var(--paper)}
+    .brand{font-size:19px;font-weight:900;letter-spacing:.14em}
+    .nav{display:flex;gap:30px;align-items:center;font-size:12px;text-transform:uppercase;letter-spacing:.12em}
+    .nav a:hover{opacity:.55}
+    .nav .nav-cta{background:var(--ink);color:white;padding:14px 19px}
+    .hero{min-height:640px;padding:90px 7vw 75px;display:grid;grid-template-columns:1.1fr .9fr;gap:5vw;align-items:center;background:#111;color:white}
+    .eyebrow{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#aaa}
+    h1{font-size:clamp(56px,8vw,112px);line-height:.88;letter-spacing:-.075em;margin:24px 0}
+    .hero p{max-width:430px;color:#c5c5c5;line-height:1.7;font-size:15px}
+    .actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+    .btn{display:inline-flex;justify-content:center;align-items:center;padding:17px 23px;background:white;color:#111;border:1px solid white;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+    .btn.outline{background:transparent;color:white}
+    .hero-art{height:430px;position:relative;background:#242424;overflow:hidden;display:flex;align-items:center;justify-content:center}
+    .hero-art:before{content:"NC";font-size:clamp(130px,22vw,290px);font-weight:900;letter-spacing:-.12em;color:#303030}
+    .hero-art:after{content:"NICHOLS CUTS  /  EST. —";position:absolute;bottom:24px;left:24px;font-size:10px;letter-spacing:.2em;color:#aaa}
+    .art-label{position:absolute;top:25px;right:25px;font-size:10px;letter-spacing:.18em;color:#aaa;writing-mode:vertical-rl}
+    .ticker{padding:18px 7vw;background:#e6e5df;border-bottom:1px solid var(--line);font-size:10px;letter-spacing:.2em;text-transform:uppercase;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+    section{padding:100px 7vw}
+    .section-head{display:flex;justify-content:space-between;align-items:end;gap:25px;margin-bottom:45px}
+    .kicker{font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted)}
+    h2{font-size:clamp(38px,5vw,66px);letter-spacing:-.065em;line-height:.95;margin:13px 0 0}
+    .section-note{max-width:300px;color:var(--muted);font-size:13px;line-height:1.7}
+    .services{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
+    .service{background:var(--paper);padding:28px;min-height:190px}
+    .service-num{font-size:10px;color:var(--muted);letter-spacing:.16em}
+    .service h3{font-size:21px;letter-spacing:-.04em;margin:30px 0 8px}
+    .service p{font-size:12px;color:var(--muted);line-height:1.6;margin:0}
+    .price{font-size:12px;font-weight:700;margin-top:17px}
+    .booking{background:#e9e8e2}
+    .booking-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:7vw;align-items:start}
+    .booking-copy p{max-width:330px;color:#666;font-size:14px;line-height:1.8}
+    .booking-card{background:white;padding:clamp(24px,4vw,48px)}
+    .field{margin-bottom:21px}
+    label{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.15em;margin-bottom:9px;font-weight:700}
+    input,select,textarea{width:100%;border:1px solid #d9d9d9;background:white;padding:14px 13px;border-radius:0;color:#111;outline:none}
+    input:focus,select:focus,textarea:focus{border-color:#111}
+    .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+    .submit{width:100%;border:0;background:#111;color:white;padding:18px;letter-spacing:.14em;text-transform:uppercase;font-size:11px;font-weight:700;cursor:pointer}
+    .hint{font-size:11px;color:#777;line-height:1.6;margin-top:13px}
+    .gallery{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+    .gallery-tile{aspect-ratio:4/5;background:#deddd8;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;color:#777;font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+    .gallery-tile:nth-child(2){background:#d2d1cb}
+    .gallery-tile:nth-child(3){background:#c5c4be}
+    .locations{display:grid;grid-template-columns:1fr 1fr;gap:40px;border-top:1px solid var(--line);padding-top:28px}
+    .locations h3{font-size:22px;margin:0 0 10px}
+    .locations p{font-size:13px;color:var(--muted);line-height:1.7;margin:0}
+    footer{background:#111;color:white;padding:55px 7vw;display:flex;justify-content:space-between;gap:30px;align-items:end}
+    footer .brand{font-size:22px}
+    footer p{color:#aaa;font-size:11px;line-height:1.7}
+    .footer-links{display:flex;gap:20px;font-size:11px;letter-spacing:.1em;text-transform:uppercase}
+    .notice{display:none;margin-top:16px;padding:14px;background:#f0efe9;font-size:13px;line-height:1.6}
+    @media(max-width:760px){
+      .topbar{padding:0 5vw;height:65px}.nav{gap:13px}.nav a:not(.nav-cta){display:none}.nav .nav-cta{padding:12px}
+      .hero{grid-template-columns:1fr;padding:75px 6vw 55px;gap:35px;min-height:auto}.hero-art{height:260px}
+      section{padding:75px 6vw}.section-head{display:block}.section-note{margin-top:18px}
+      .services{grid-template-columns:1fr}.service{min-height:150px}
+      .booking-wrap{grid-template-columns:1fr;gap:30px}.gallery{grid-template-columns:1fr 1fr}.gallery-tile:last-child{display:none}
+      .locations{grid-template-columns:1fr;gap:25px}footer{display:block}footer .footer-links{margin-top:25px;flex-wrap:wrap}
+    }
+    @media(max-width:420px){.form-grid{grid-template-columns:1fr;gap:0}.ticker{font-size:9px}}
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#">NICHOLS CUTS</a>
+    <nav class="nav" aria-label="Main navigation">
+      <a href="#services">Services</a><a href="#work">The work</a><a href="#locations">Locations</a>
+      <a class="nav-cta" href="#book">Book now ↗</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Independent barber · By appointment</div>
+        <h1>LOOK<br>SHARP.<br>STAY<br>READY.</h1>
+        <p>Quality cuts, personal service, and a booking experience that works around you. Find your service and request your next appointment.</p>
+        <div class="actions"><a class="btn" href="#book">Book your cut ↗</a><a class="btn outline" href="https://www.instagram.com/nicholscuts/" target="_blank" rel="noopener">View Instagram</a></div>
+      </div>
+      <div class="hero-art" role="img" aria-label="Nichols Cuts monogram artwork"><span class="art-label">PRECISION · DETAIL · CONSISTENCY</span></div>
+    </section>
+
+    <div class="ticker"><span>Clean work. Consistent results.</span><span>✳ Nichols Cuts</span><span>Appointments by request</span></div>
+
+    <section id="services">
+      <div class="section-head"><div><div class="kicker">01 / The menu</div><h2>THE SERVICES</h2></div><p class="section-note">Choose the cut you're looking for. Final service options, prices, and timing can be customized here.</p></div>
+      <div class="services">
+        <article class="service"><div class="service-num">01 / CLASSIC</div><h3>Haircut</h3><p>A clean, tailored haircut to match your style.</p><div class="price">Price confirmed when booking</div></article>
+        <article class="service"><div class="service-num">02 / DETAIL</div><h3>Haircut + Beard</h3><p>A fresh haircut with a beard cleanup.</p><div class="price">Price confirmed when booking</div></article>
+        <article class="service"><div class="service-num">03 / MAINTENANCE</div><h3>Lineup / Cleanup</h3><p>A quick refresh to keep your look sharp.</p><div class="price">Price confirmed when booking</div></article>
+      </div>
+    </section>
+
+    <section class="booking" id="book">
+      <div class="booking-wrap">
+        <div class="booking-copy"><div class="kicker">02 / Make it official</div><h2>YOUR NEXT<br>CUT STARTS<br>HERE.</h2><p>Send an appointment request with your preferred service, date, time, and location. You'll confirm the details directly with Nichols Cuts.</p><p><strong>Note:</strong> Your appointment is not confirmed until you receive a reply.</p></div>
+        <form class="booking-card" id="bookingForm">
+          <div class="field"><label for="name">Your name</label><input id="name" name="name" autocomplete="name" placeholder="First and last name" required></div>
+          <div class="field"><label for="service">Select a service</label><select id="service" name="service" required><option value="">Choose a service</option><option>Haircut</option><option>Haircut + Beard</option><option>Lineup / Cleanup</option></select></div>
+          <div class="form-grid">
+            <div class="field"><label for="date">Preferred date</label><input id="date" name="date" type="date" required></div>
+            <div class="field"><label for="time">Preferred time</label><select id="time" name="time" required><option value="">Choose a time</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></div>
+          </div>
+          <div class="field"><label for="location">Preferred location</label><input id="location" name="location" placeholder="Enter town / preferred location" required></div>
+          <div class="field"><label for="contact">Your phone number or Instagram @</label><input id="contact" name="contact" placeholder="How should I reach you?" required></div>
+          <div class="field"><label for="notes">Anything else? (optional)</label><textarea id="notes" name="notes" rows="3" placeholder="Style details or scheduling notes"></textarea></div>
+          <button class="submit" type="submit">Send appointment request ↗</button>
+          <div class="hint">This opens Instagram so you can send your request as a DM. No appointment is booked until Nichols Cuts confirms it.</div>
+          <div class="notice" id="notice" role="status"></div>
+        </form>
+      </div>
+    </section>
+
+    <section id="work">
+      <div class="section-head"><div><div class="kicker">03 / The portfolio</div><h2>THE WORK.</h2></div><p class="section-note">Real cuts speak for themselves. Add your favorite haircut photos here to make this section yours.</p></div>
+      <div class="gallery">
+        <div class="gallery-tile">Add haircut photo 01</div><div class="gallery-tile">Add haircut photo 02</div><div class="gallery-tile">Add haircut photo 03</div>
+      </div>
+      <p style="margin-top:25px;font-size:11px;letter-spacing:.12em;text-transform:uppercase"><a href="https://www.instagram.com/nicholscuts/" target="_blank" rel="noopener">See more on Instagram ↗</a></p>
+    </section>
+
+    <section id="locations">
+      <div class="section-head"><div><div class="kicker">04 / Where to find me</div><h2>FLEXIBLE<br>LOCATIONS.</h2></div><p class="section-note">Cutting locations vary. Include your preferred town or area in the booking request and confirm the exact address by DM.</p></div>
+      <div class="locations">
+        <div><h3>Multiple locations</h3><p>Choose the town or area that works best for you when requesting an appointment.</p></div>
+        <div><h3>Need to ask first?</h3><p>Send a message on Instagram and we'll figure out a convenient location.</p><p style="margin-top:12px"><a href="https://www.instagram.com/nicholscuts/" target="_blank"><strong>Message @nicholscuts ↗</strong></a></p></div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div><div class="brand">NICHOLS CUTS</div><p>Quality cuts. Personal service.<br>Appointments by request.</p></div>
+    <div class="footer-links"><a href="#services">Services</a><a href="#book">Book</a><a href="https://www.instagram.com/nicholscuts/" target="_blank" rel="noopener">Instagram ↗</a></div>
+  </footer>
+
+  <script>
+    const dateInput = document.getElementById('date');
+    const today = new Date();
+    const localToday = new Date(today.getTime() - today.getTimezoneOffset() * 60000).toISOString().split('T')[0];
+    dateInput.min = localToday;
+
+    document.getElementById('bookingForm').addEventListener('submit', function(event) {
+      event.preventDefault();
+      const data = new FormData(this);
+      const message = [
+        'Hi! I would like to request an appointment with Nichols Cuts.',
+        '',
+        'Name: ' + data.get('name'),
+        'Service: ' + data.get('service'),
+        'Preferred date: ' + data.get('date'),
+        'Preferred time: ' + data.get('time'),
+        'Preferred location: ' + data.get('location'),
+        'Contact: ' + data.get('contact'),
+        'Notes: ' + (data.get('notes') || 'None'),
+        '',
+        'I understand this request is not confirmed until you reply.'
+      ].join('\n');
+      const notice = document.getElementById('notice');
+      notice.style.display = 'block';
+      notice.textContent = 'Your request is ready. Instagram will open in a new tab. Paste the copied message into your DM to @nicholscuts.';
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(message).catch(() => {});
+      }
+      window.open('https://www.instagram.com/nicholscuts/', '_blank', 'noopener');
+    });
+  </script>
+</body>
+</html>
